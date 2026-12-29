@@ -33,7 +33,8 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [~] Daily route operations report passenger totals, estimated load factors and route revenue; flight scheduling and aircraft position tracking remain.
 - [x] Initial route-based passenger demand model using airport demand and competition settings.
 - [x] Economy, Premium Economy, Business and First Class seat configuration and route selection.
-- [ ] Ticket pricing and onboard service configuration.
+- [x] Route-level pricing strategies (value, balanced and premium) with demand trade-offs.
+- [x] Route-level onboard service tiers with per-passenger operating costs and reputation effects.
 
 ## Phase 6 — Finances and competition
 - [x] Daily income, operating expenses, cash flow and basic financial summaries.
