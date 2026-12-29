@@ -53,3 +53,19 @@ test("preserves new-game region, settings and custom starting resources", () => 
   assert.equal(restored.gameSettings.randomEvents,true);
   assert.deepEqual(JSON.parse(JSON.stringify(restored.startingResources)),{aircraft:2,routes:4,facilities:1});
 });
+
+test("preserves leased aircraft and cabin configuration", () => {
+  const state = {
+    company:"Fleet Test",aircraft:[{
+      id:42,manufacturer:"AeroVanta",name:"AV-70",type:"Regional turboprop",
+      seats:70,range:1600,cost:24500000,run:1700,status:"Available",
+      acquisitionType:"leased",leaseMonthly:125000,
+      cabin:{economy:60,premiumEconomy:6,business:4,first:0}
+    }],routes:[]
+  };
+  const restored = save.decode(save.encode(state));
+  assert.equal(restored.aircraft[0].manufacturer,"AeroVanta");
+  assert.equal(restored.aircraft[0].acquisitionType,"leased");
+  assert.equal(restored.aircraft[0].leaseMonthly,125000);
+  assert.equal(restored.aircraft[0].cabin.premiumEconomy,6);
+});
