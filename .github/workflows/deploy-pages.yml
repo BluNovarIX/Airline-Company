@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - development/phase-1-foundations
+      - main
   workflow_dispatch:
 permissions:
   contents: read
