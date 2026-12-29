@@ -15,7 +15,7 @@
       manufacturer:cleanText(a.manufacturer,"Independent manufacturer",80),
       acquisitionType:choice(a.acquisitionType,["owned","leased"],"owned"),
       leaseMonthly:finite(a.leaseMonthly,0),
-      cabin:(()=>{const c=a.cabin&&typeof a.cabin==="object"?a.cabin:{};return {economy:finite(c.economy,finite(a.seats,1,1),0),premiumEconomy:finite(c.premiumEconomy,0),business:finite(c.business,0),first:finite(c.first,0)}})()
+      cabin:(()=>{const c=a.cabin&&typeof a.cabin==="object"?a.cabin:{};return {economy:finite(c.economy,finite(a.seats,1,1),0),premiumEconomy:finite(c.premiumEconomy,0),business:finite(c.business,0),first:finite(c.first,0),layout:choice(c.layout,["standard","high-density","premium"],"standard"),cabinColour:/^#[0-9a-f]{6}$/i.test(c.cabinColour||"")?c.cabinColour:"#e8edf2",seatColour:/^#[0-9a-f]{6}$/i.test(c.seatColour||"")?c.seatColour:"#315b83"}})()
     }));
   }
   function cleanRoutes(list){
