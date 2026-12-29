@@ -27,10 +27,10 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [x] Real-world airport data across five regions, filtered by selected region.
 - [x] Interactive airport and route maps with airport details.
 - [x] Route planning with distance, demand and initial operating-cost estimates.
-- [x] Weekly frequency, aircraft assignment and route removal.
+- [x] Weekly frequency, aircraft assignment, route removal and aircraft weekly utilisation limits.
 
 ## Phase 5 — Flight and passenger simulation
-- [ ] Daily flight operation and aircraft tracking.
+- [~] Daily route operations report passenger totals, estimated load factors and route revenue; flight scheduling and aircraft position tracking remain.
 - [x] Initial route-based passenger demand model using airport demand and competition settings.
 - [x] Economy, Premium Economy, Business and First Class seat configuration and route selection.
 - [ ] Ticket pricing and onboard service configuration.
@@ -45,7 +45,7 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [x] Interactive first-game checklist and getting-started guide.
 - [x] Initial in-game handbook and simulation guidance.
 - [x] Contextual management guidance for fleet, routes and cash reserves.
-- [ ] Customisable dashboards, notifications and light/dark themes.
+- [~] Responsive navy-and-blue command-centre layout; customisable dashboards, notifications and light/dark themes remain.
 
 ## Phase 8 — Testing and first release
 - [ ] Mobile Safari and Chrome testing (requires hands-on device testing).
