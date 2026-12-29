@@ -39,3 +39,17 @@ test("clamps unsafe values and removes malformed records", () => {
   assert.equal(result.aircraft[0].seats, 1);
   assert.equal(result.routes.length, 1);
 });
+
+test("preserves new-game region, settings and custom starting resources", () => {
+  const state = {
+    company:"Regional Wings",cash:12500000,aircraft:[],routes:[],
+    region:"asia-pacific",
+    gameSettings:{difficulty:"hard",startingYear:1980,economy:"volatile",competitors:"many",progression:"challenging",simulationSpeed:"fast",randomEvents:true},
+    startingResources:{aircraft:2,routes:4,facilities:1}
+  };
+  const restored = save.decode(save.encode(state));
+  assert.equal(restored.region,"asia-pacific");
+  assert.equal(restored.gameSettings.startingYear,1980);
+  assert.equal(restored.gameSettings.randomEvents,true);
+  assert.deepEqual(JSON.parse(JSON.stringify(restored.startingResources)),{aircraft:2,routes:4,facilities:1});
+});
