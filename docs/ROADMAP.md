@@ -1,0 +1,58 @@
+# Airline Company — implementation roadmap
+
+This roadmap implements the confirmed first-release scope. Long-term features remain planned but are not part of the first release.
+
+## Phase 1 — Project foundations
+- [x] Inspect the existing browser prototype and repository.
+- [x] Preserve the pre-development version on a dedicated backup branch.
+- [x] Create a development branch so work can be reviewed before release.
+- [x] Separate HTML, CSS and JavaScript into maintainable files.
+- [x] Add versioned save data, validation and migration tests.
+- [x] Add a lightweight test harness, automated syntax/save tests and deployment documentation.
+
+## Phase 2 — New game and airline creation
+- [x] New-game flow with region selection and browser-based first launch.
+- [~] Initial settings controls cover difficulty, starting year, economy, competitors, progression, speed and optional random events; further gameplay-rule controls remain.
+- [x] Custom starting money, aircraft, routes, reputation and facilities (resource provisioning is staged with later gameplay systems).
+- [x] Airline name, tagline, emblem style and brand colours.
+
+## Phase 3 — Aircraft and fleet
+- [x] Fictional manufacturers and aircraft catalogue.
+- [x] Purchase and lease options.
+- [x] Fleet availability, route assignment, aircraft range validation and purchase/lease costs.
+- [x] Cabin classes, seat layouts, capacity editor and interior colours.
+- [x] Aircraft livery colours, pattern, registration and simple 2D preview.
+
+## Phase 4 — Airports and route management
+- [x] Real-world airport data across five regions, filtered by selected region.
+- [x] Interactive airport and route maps with airport details.
+- [x] Route planning with distance, demand and initial operating-cost estimates.
+- [x] Weekly frequency, aircraft assignment and route removal.
+
+## Phase 5 — Flight and passenger simulation
+- [ ] Daily flight operation and aircraft tracking.
+- [x] Initial route-based passenger demand model using airport demand and competition settings.
+- [x] Economy, Premium Economy, Business and First Class seat configuration and route selection.
+- [ ] Ticket pricing and onboard service configuration.
+
+## Phase 6 — Finances and competition
+- [x] Daily income, operating expenses, cash flow and basic financial summaries.
+- [x] Distance-based fuel costs, airport fees, handling and lease expenses.
+- [ ] Basic AI airlines and route competition.
+- [~] Reputation responds to operating results; milestone progression remains to be added.
+
+## Phase 7 — Tutorials and interface
+- [x] Interactive first-game checklist and getting-started guide.
+- [x] Initial in-game handbook and simulation guidance.
+- [x] Contextual management guidance for fleet, routes and cash reserves.
+- [ ] Customisable dashboards, notifications and light/dark themes.
+
+## Phase 8 — Testing and first release
+- [ ] Mobile Safari and Chrome testing (requires hands-on device testing).
+- [ ] Desktop browser testing (requires hands-on browser testing).
+- [ ] Save/reload, backup and recovery tests.
+- [ ] Economy balancing and regression testing.
+- [~] GitHub Pages deployment workflow configured; first successful publication still needs verification.
+
+## Explicitly deferred
+Cargo, charter/private aviation, player-owned airports, aviation subsidiaries, manufacturing, advanced research, multiplayer, player accounts, cloud saves and social systems are later-update features.

@@ -1,26 +1,49 @@
 # Airline Company
 
-A mobile-friendly browser airline management simulation, designed for Safari and Chrome on phones, tablets and desktop browsers.
+Airline Company is a single-player airline management game built as a static web application. It is designed for mobile and desktop browsers, including Safari on iPhone and Chrome on desktop. It is not a native mobile app.
 
-## Current prototype
+## Current development build
 
-- Company profile editing
-- Starting cash and basic financial tracking
-- Aircraft purchasing with different aircraft classes
-- Basic route creation and scheduling
-- Daily simulation tick with simplified passenger and operating-cost calculations
-- Local browser save using `localStorage`
-- Responsive management dashboard
-- Airport ownership and terminal development shown as later-game features
+- New-airline setup with five geographical regions and configurable starting resources.
+- Difficulty, starting year, economy, competitor count, progression, simulation speed and optional random events.
+- Fictional aircraft manufacturers and six aircraft models, with purchase and lease options.
+- Real-world airport directory with 37 airports across five regions.
+- Interactive airport and route maps using Leaflet and OpenStreetMap tiles.
+- Route planning with distance, demand estimates, fares, weekly frequency and aircraft range checks.
+- Aircraft assignment, cabin seat classes and interior customisation.
+- Airline identity editor with name, tagline, emblem and brand colours.
+- Per-aircraft livery colours, patterns and registration, with a simple 2D preview.
+- Daily passenger and financial simulation, AI competitor pressure and economy-driven fuel prices.
+- Local browser saves with versioned migration.
+- Management recommendations, getting-started checklist and in-game handbook.
+- Manual day advancement and optional automatic simulation.
 
-## Run
+## Play in a browser
 
-Open `index.html` in a modern browser, or enable GitHub Pages for this repository and use the published site URL.
+The development branch is configured to deploy through GitHub Pages:
 
-## Development direction
+https://blunovarix.github.io/Airline-Company/
 
-The game will grow in stages: core airline operations first, deeper aircraft and cabin configuration next, then staff, competition, airport ownership and airport development. Game values in this prototype are illustrative and will be balanced as the simulation develops.
+If the site is not yet published, check the Actions tab for the latest "Deploy browser game to GitHub Pages" workflow. The repository Pages source must be set to GitHub Actions.
 
-## Important
+## Local preview
 
-This is an early playable foundation, not a finished economic simulation. Saves currently live in the browser/device where the game is played; cross-device cloud saves are not implemented yet.
+Download or clone the repository and open index.html in a modern browser. For the most reliable local preview, serve the folder with a simple static web server so browser storage and external map tiles behave consistently.
+
+## Testing
+
+Automated checks run on pushes to the development branch:
+
+- Browser JavaScript syntax checks.
+- Save-schema round-trip, migration and validation tests.
+- Regional airport, aircraft and competitor catalogue integrity tests.
+
+See docs/ROADMAP.md for implementation status and docs/DEPLOYMENT.md for deployment and browser testing instructions.
+
+## Save data
+
+Game saves are stored locally in the browser profile using localStorage. They do not synchronise between devices or browsers. Clearing site data removes the local save. Cloud saves and accounts are intentionally outside the initial release.
+
+## Scope
+
+The first release focuses on passenger airline management. Cargo, charter/private aviation, player-owned airports, subsidiaries, aircraft manufacturing, advanced research, multiplayer and cloud accounts remain later-update features. Aircraft manufacturers and models in the game are fictional; airport locations are real-world references.
