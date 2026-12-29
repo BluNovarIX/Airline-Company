@@ -4,7 +4,7 @@ The game is a static browser application. It is designed for mobile and desktop 
 
 ## Development preview
 
-The development branch is deployed to GitHub Pages by the deploy-pages workflow after each push. The expected address is:
+The main branch and development branch are deployed to GitHub Pages by the deploy-pages workflow after each push. The expected address is:
 
 https://blunovarix.github.io/Airline-Company/
 
