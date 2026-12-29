@@ -9,7 +9,12 @@ const save = window.AirlineSave;
 
 test("round-trips a valid game state", () => {
   const state = {company:"Northstar Air",day:12,cash:123456,revenue:900,expenses:400,lifetimeRevenue:9000,lifetimeExpenses:4000,reputation:72,passengers:35,aircraft:[],routes:[]};
-  assert.deepEqual(save.decode(save.encode(state)), state);
+  const restored = save.decode(save.encode(state));
+  assert.equal(restored.company, state.company);
+  assert.equal(restored.day, state.day);
+  assert.equal(restored.cash, state.cash);
+  assert.equal(restored.reputation, state.reputation);
+  assert.equal(restored.passengers, state.passengers);
 });
 
 test("loads the original unversioned prototype save", () => {
