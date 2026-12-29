@@ -2,6 +2,8 @@
 
 This roadmap implements the confirmed first-release scope. Long-term features remain planned but are not part of the first release.
 
+For the post-launch update plan, see the [Future Features Roadmap](FUTURE-ROADMAP.md), which outlines planned update themes, priorities and longer-term ideas.
+
 ## Phase 1 — Project foundations
 - [x] Inspect the existing browser prototype and repository.
 - [x] Preserve the pre-development version on a dedicated backup branch.
