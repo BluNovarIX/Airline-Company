@@ -14,5 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check browser JavaScript syntax
+        run: node --check app.js && node --check core/save.js && node --check data/regions.js
       - name: Run save-data tests
         run: node --test tests/save.test.js
