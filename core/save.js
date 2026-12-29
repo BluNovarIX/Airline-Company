@@ -1,71 +1,25 @@
 (function(global){
-  "use strict";
-  const KEY_VERSION=1;
-  const defaults={company:"Airline Company",day:1,cash:5000000,revenue:0,expenses:0,lifetimeRevenue:0,lifetimeExpenses:0,reputation:50,passengers:0,aircraft:[],routes:[],region:"europe",gameSettings:{difficulty:"normal",startingYear:2026,economy:"standard",competitors:"normal",progression:"standard",simulationSpeed:"normal",randomEvents:false},startingResources:{aircraft:0,routes:0,facilities:0}};
-  const finite=(value,fallback,min=0)=>Number.isFinite(Number(value))?Math.max(min,Number(value)):fallback;
-  const choice=(value,allowed,fallback)=>allowed.includes(value)?value:fallback;
-  function cleanText(value,fallback,max=80){return typeof value==="string"?value.trim().slice(0,max):fallback}
-  function cleanAircraft(list){
-    if(!Array.isArray(list))return [];
-    return list.filter(a=>a&&typeof a==="object").slice(0,500).map((a,i)=>({
-      id:finite(a.id,i+1,0),name:cleanText(a.name,"Unknown aircraft",80),
-      type:cleanText(a.type,"Aircraft",80),seats:finite(a.seats,0,1),
-      range:finite(a.range,0),cost:finite(a.cost,0),run:finite(a.run,0),
-      status:cleanText(a.status,"Available",30),
-      manufacturer:cleanText(a.manufacturer,"Independent manufacturer",80),
-      acquisitionType:choice(a.acquisitionType,["owned","leased"],"owned"),
-      leaseMonthly:finite(a.leaseMonthly,0),
-      cabin:(()=>{const c=a.cabin&&typeof a.cabin==="object"?a.cabin:{};return {economy:finite(c.economy,finite(a.seats,1,1),0),premiumEconomy:finite(c.premiumEconomy,0),business:finite(c.business,0),first:finite(c.first,0),layout:choice(c.layout,["standard","high-density","premium"],"standard"),cabinColour:/^#[0-9a-f]{6}$/i.test(c.cabinColour||"")?c.cabinColour:"#e8edf2",seatColour:/^#[0-9a-f]{6}$/i.test(c.seatColour||"")?c.seatColour:"#315b83"}})()
-    }));
-  }
-  function cleanRoutes(list){
-    if(!Array.isArray(list))return [];
-    return list.filter(r=>r&&typeof r==="object").slice(0,1000).map(r=>({
-      from:cleanText(r.from,"Unknown airport",100),to:cleanText(r.to,"Unknown airport",100),
-      fare:finite(r.fare,0),frequency:finite(r.frequency,0),
-      status:cleanText(r.status,"Scheduled",30)
-    })).filter(r=>r.from!==r.to);
-  }
-  function validate(input){
-    if(!input||typeof input!=="object"||Array.isArray(input))return null;
-    const settings=input.gameSettings&&typeof input.gameSettings==="object"?input.gameSettings:{};
-    const resources=input.startingResources&&typeof input.startingResources==="object"?input.startingResources:{};
-    return {
-      company:cleanText(input.company,defaults.company,32)||defaults.company,
-      day:finite(input.day,1,1),cash:Number.isFinite(Number(input.cash))?Number(input.cash):defaults.cash,
-      revenue:finite(input.revenue,0),expenses:finite(input.expenses,0),
-      lifetimeRevenue:finite(input.lifetimeRevenue,0),lifetimeExpenses:finite(input.lifetimeExpenses,0),
-      reputation:Math.min(100,finite(input.reputation,50)),passengers:finite(input.passengers,0),
-      aircraft:cleanAircraft(input.aircraft),routes:cleanRoutes(input.routes),
-      region:choice(input.region,["europe","north-america","south-america","asia-pacific","middle-east-africa"],defaults.region),
-      gameSettings:{
-        difficulty:choice(settings.difficulty,["easy","normal","hard","realistic"],"normal"),
-        startingYear:Math.round(Math.min(2035,Math.max(1950,finite(settings.startingYear,2026,1950)))),
-        economy:choice(settings.economy,["stable","standard","volatile"],"standard"),
-        competitors:choice(settings.competitors,["none","few","normal","many"],"normal"),
-        progression:choice(settings.progression,["relaxed","standard","challenging"],"standard"),
-        simulationSpeed:choice(settings.simulationSpeed,["slow","normal","fast"],"normal"),
-        randomEvents:settings.randomEvents===true
-      },
-      startingResources:{
-        aircraft:Math.round(Math.min(10,finite(resources.aircraft,0))),
-        routes:Math.round(Math.min(20,finite(resources.routes,0))),
-        facilities:Math.round(Math.min(10,finite(resources.facilities,0)))
-      }
-    };
-  }
-  function encode(state){
-    const clean=validate(state);
-    if(!clean)throw new TypeError("Invalid game state");
-    return JSON.stringify({version:KEY_VERSION,savedAt:new Date().toISOString(),state:clean});
-  }
-  function decode(raw){
-    if(!raw)return null;
-    let parsed;try{parsed=JSON.parse(raw)}catch(_){return null}
-    // Version 0 was the original prototype's unwrapped localStorage object.
-    if(parsed&&parsed.version===undefined)return validate(parsed);
-    if(!parsed||parsed.version!==KEY_VERSION)return null;
-    return validate(parsed.state);
-  }
-  global.AirlineSave={version:KEY_VERSION,encode,decode};
+"use strict";
+const VERSION=2;
+const regions=["europe","north-america","south-america","asia-pacific","middle-east-africa"];
+const pick=(v,a,d)=>a.includes(v)?v:d;
+const num=(v,d=0,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isFinite(Number(v))?Math.min(max,Math.max(min,Number(v))):d;
+const str=(v,d="",max=100)=>typeof v==="string"?v.trim().slice(0,max):d;
+const colour=(v,d)=>/^#[0-9a-f]{6}$/i.test(v||"")?v:d;
+function validate(s){
+ if(!s||typeof s!=="object"||Array.isArray(s))return null;
+ const settings=s.gameSettings&&typeof s.gameSettings==="object"?s.gameSettings:{};
+ const resources=s.startingResources&&typeof s.startingResources==="object"?s.startingResources:{};
+ const brand=s.brand&&typeof s.brand==="object"?s.brand:{};
+ const aircraft=Array.isArray(s.aircraft)?s.aircraft.slice(0,500).filter(Boolean).map((a,i)=>{
+  const c=a.cabin&&typeof a.cabin==="object"?a.cabin:{};
+  const l=a.livery&&typeof a.livery==="object"?a.livery:{};
+  return {id:num(a.id,i+1),manufacturer:str(a.manufacturer,"Independent manufacturer",80),name:str(a.name,"Unknown aircraft",80),type:str(a.type,"Aircraft",80),seats:num(a.seats,1,1,1000),range:num(a.range),cost:num(a.cost),run:num(a.run),status:str(a.status,"Available",30),acquisitionType:pick(a.acquisitionType,["owned","leased"],"owned"),leaseMonthly:num(a.leaseMonthly),cabin:{economy:num(c.economy,a.seats||1,0,1000),premiumEconomy:num(c.premiumEconomy,0,0,1000),business:num(c.business,0,0,1000),first:num(c.first,0,0,1000),layout:pick(c.layout,["standard","high-density","premium"],"standard"),cabinColour:colour(c.cabinColour,"#e8edf2"),seatColour:colour(c.seatColour,"#315b83")},livery:{primary:colour(l.primary,"#1f5fae"),secondary:colour(l.secondary,"#ffffff"),accent:colour(l.accent,"#e4a63a"),pattern:pick(l.pattern,["solid","stripe","wave","tail"],"stripe"),registration:str(l.registration,"",12)}};
+ }).filter(a=>a.cabin.economy+a.cabin.premiumEconomy+a.cabin.business+a.cabin.first<=a.seats):[];
+ const routes=Array.isArray(s.routes)?s.routes.slice(0,1000).filter(Boolean).map(r=>({from:str(r.from,"Unknown airport"),to:str(r.to,"Unknown airport"),fromCode:str(r.fromCode,"",4),toCode:str(r.toCode,"",4),fare:num(r.fare,0,0,100000),frequency:num(r.frequency,0,0,100),status:str(r.status,"Scheduled",30),aircraftId:r.aircraftId==null?null:num(r.aircraftId),demand:num(r.demand,0,0,100000),distance:num(r.distance),classes:r.classes&&typeof r.classes==="object"?{economy:r.classes.economy!==false,premiumEconomy:r.classes.premiumEconomy===true,business:r.classes.business===true,first:r.classes.first===true}:{economy:true,premiumEconomy:false,business:false,first:false}})).filter(r=>r.from!==r.to):[];
+ return {company:str(s.company,"Airline Company",32)||"Airline Company",day:num(s.day,1,1),cash:num(s.cash,5000000,-1e12,1e15),revenue:num(s.revenue),expenses:num(s.expenses),lifetimeRevenue:num(s.lifetimeRevenue),lifetimeExpenses:num(s.lifetimeExpenses),reputation:num(s.reputation,50,0,100),passengers:num(s.passengers),aircraft,routes,region:pick(s.region,regions,"europe"),gameSettings:{difficulty:pick(settings.difficulty,["easy","normal","hard","realistic"],"normal"),startingYear:num(settings.startingYear,2026,1950,2035),economy:pick(settings.economy,["stable","standard","volatile"],"standard"),competitors:pick(settings.competitors,["none","few","normal","many"],"normal"),progression:pick(settings.progression,["relaxed","standard","challenging"],"standard"),simulationSpeed:pick(settings.simulationSpeed,["slow","normal","fast"],"normal"),randomEvents:settings.randomEvents===true},startingResources:{aircraft:num(resources.aircraft),routes:num(resources.routes),facilities:num(resources.facilities)},brand:{name:str(brand.name,s.company||"Airline Company",32),tagline:str(brand.tagline,"",60),primary:colour(brand.primary,"#2468b2"),secondary:colour(brand.secondary,"#ffffff"),accent:colour(brand.accent,"#e4a63a"),logo:pick(brand.logo,["monogram","wing","globe","star"],"monogram")}};
+}
+function encode(state){const clean=validate(state);if(!clean)throw new TypeError("Invalid game state");return JSON.stringify({version:VERSION,savedAt:new Date().toISOString(),state:clean})}
+function decode(raw){if(!raw)return null;let p;try{p=JSON.parse(raw)}catch(_){return null}if(p&&p.version===undefined)return validate(p);if(!p||![1,VERSION].includes(p.version))return null;return validate(p.state)}
+global.AirlineSave={version:VERSION,encode,decode};
 })(window);
