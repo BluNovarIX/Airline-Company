@@ -43,3 +43,15 @@ input[type="color"]{height:42px;padding:4px}
 .livery-wing{position:absolute;width:32%;height:48px;background:var(--plane-secondary);clip-path:polygon(0 40%,100% 0,75% 100%);transform:rotate(-8deg);z-index:1}
 .livery-tail{position:absolute;width:28px;height:48px;background:var(--plane-accent);right:16%;top:30px;clip-path:polygon(100% 100%,0 0,0 100%)}
 @media(max-width:520px){.map{height:280px}.map-large{height:340px}.airport-row{align-items:flex-start}.route-actions{flex-direction:column;align-items:flex-end}.brand-name{font-size:19px}}
+
+.header-actions{display:flex;align-items:center;gap:8px}
+.class-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.class-options label{display:flex;align-items:center;gap:7px;background:#0d1b2c;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px;color:var(--text)}
+.class-options input{width:16px;height:16px;accent-color:var(--blue)}
+.advice-list{display:grid;gap:8px}
+.advice-item{background:#0e1d30;border:1px solid #263b55;border-radius:10px;padding:10px 12px;color:#c5d6e9;font-size:13px}
+.tutorial-steps{display:grid;gap:10px;margin:16px 0}
+.tutorial-step{display:flex;align-items:flex-start;gap:10px;padding:10px;background:#0e1d30;border:1px solid var(--line);border-radius:10px}
+.tutorial-check{width:25px;height:25px;border-radius:50%;background:#23415f;display:grid;place-items:center;color:#cde5ff;font-weight:800;flex-shrink:0}
+.modal h3{font-size:14px;margin:18px 0 5px}
+@media(max-width:520px){.header-actions{gap:5px}.header-actions button{padding:9px 8px;font-size:12px}.class-options{grid-template-columns:1fr}}
