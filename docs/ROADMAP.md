@@ -8,51 +8,51 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [x] Create a development branch so work can be reviewed before release.
 - [x] Separate HTML, CSS and JavaScript into maintainable files.
 - [x] Add versioned save data, validation and migration tests.
-- [ ] Add a lightweight test harness and document the deployment workflow.
+- [x] Add a lightweight test harness, automated syntax/save tests and deployment documentation.
 
 ## Phase 2 — New game and airline creation
 - [x] New-game flow with region selection and browser-based first launch.
 - [~] Initial settings controls cover difficulty, starting year, economy, competitors, progression, speed and optional random events; further gameplay-rule controls remain.
 - [x] Custom starting money, aircraft, routes, reputation and facilities (resource provisioning is staged with later gameplay systems).
-- [~] Airline name and company profile are available; logo and brand-colour editing remains to be built.
+- [x] Airline name, tagline, emblem style and brand colours.
 
 ## Phase 3 — Aircraft and fleet
 - [x] Fictional manufacturers and aircraft catalogue.
 - [x] Purchase and lease options.
-- [x] Basic fleet availability and route assignment; advanced fleet management remains in progress.
-- [ ] Cabin classes, seat layouts and capacity editor.
-- [ ] Basic livery customisation and 2D aircraft presentation.
+- [x] Fleet availability, route assignment, aircraft range validation and purchase/lease costs.
+- [x] Cabin classes, seat layouts, capacity editor and interior colours.
+- [x] Aircraft livery colours, pattern, registration and simple 2D preview.
 
 ## Phase 4 — Airports and route management
-- [ ] Real-world airport data, initially filtered by selected region.
-- [ ] Interactive map and airport details.
-- [ ] Route planning with distance, demand and profitability estimates.
-- [ ] Scheduling and aircraft assignment.
+- [x] Real-world airport data across five regions, filtered by selected region.
+- [x] Interactive airport and route maps with airport details.
+- [x] Route planning with distance, demand and initial operating-cost estimates.
+- [x] Weekly frequency, aircraft assignment and route removal.
 
 ## Phase 5 — Flight and passenger simulation
 - [ ] Daily flight operation and aircraft tracking.
-- [ ] Fixed route-based passenger demand for the first release.
-- [ ] Economy, Premium Economy, Business and First Class.
+- [x] Initial route-based passenger demand model using airport demand and competition settings.
+- [x] Economy, Premium Economy, Business and First Class seat configuration and route selection.
 - [ ] Ticket pricing and onboard service configuration.
 
 ## Phase 6 — Finances and competition
-- [ ] Income, expenses, cash flow and basic financial summaries.
-- [ ] Fuel and operating-cost changes.
+- [x] Daily income, operating expenses, cash flow and basic financial summaries.
+- [x] Distance-based fuel costs, airport fees, handling and lease expenses.
 - [ ] Basic AI airlines and route competition.
-- [ ] Reputation and growth milestones.
+- [~] Reputation responds to operating results; milestone progression remains to be added.
 
 ## Phase 7 — Tutorials and interface
-- [ ] Interactive first-game tutorial.
-- [ ] Detailed in-game handbook.
-- [ ] Management recommendations and warnings.
+- [x] Interactive first-game checklist and getting-started guide.
+- [x] Initial in-game handbook and simulation guidance.
+- [x] Contextual management guidance for fleet, routes and cash reserves.
 - [ ] Customisable dashboards, notifications and light/dark themes.
 
 ## Phase 8 — Testing and first release
-- [ ] Mobile Safari and Chrome testing.
-- [ ] Desktop browser testing.
+- [ ] Mobile Safari and Chrome testing (requires hands-on device testing).
+- [ ] Desktop browser testing (requires hands-on browser testing).
 - [ ] Save/reload, backup and recovery tests.
 - [ ] Economy balancing and regression testing.
-- [ ] Release checklist and GitHub Pages deployment.
+- [~] GitHub Pages deployment workflow configured; first successful publication still needs verification.
 
 ## Explicitly deferred
 Cargo, charter/private aviation, player-owned airports, aviation subsidiaries, manufacturing, advanced research, multiplayer, player accounts, cloud saves and social systems are later-update features.
