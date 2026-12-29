@@ -112,3 +112,20 @@ nav button.active{background:linear-gradient(100deg,#075fc4,#087ff0);color:white
   nav{gap:2px}
   nav button{font-size:10px}
 }
+
+/* Accessible light appearance option. */
+body.light-theme{--bg:#edf3fa;--panel:#ffffff;--panel2:#e7eff8;--line:#c6d5e6;--text:#15263b;--muted:#536b85;--blue:#0874dc;--green:#16864d;--red:#c73b48;--gold:#986b13;background:linear-gradient(145deg,#edf4fc,#dfeaf6 65%,#eaf2fa);color:var(--text)}
+body.light-theme header{background:#ffffffed;border-color:#c6d5e6;box-shadow:0 5px 20px #24466f18}
+body.light-theme .stat,body.light-theme .panel{background:linear-gradient(145deg,#ffffff,#f4f8fd);border-color:#c6d5e6;box-shadow:0 5px 18px #24466f12}
+body.light-theme .welcome{background:linear-gradient(105deg,#e3f0ff,#f5f9ff);border-color:#bdd5ef}
+body.light-theme button{background:linear-gradient(180deg,#f4f8fd,#e4edf7);color:#18314d;border-color:#c3d4e7}
+body.light-theme button.primary{background:linear-gradient(180deg,#1594ff,#0565d7);color:#fff;border-color:#39a7ff}
+body.light-theme nav{background:#ffffffed;border-color:#c6d5e6}
+body.light-theme nav button{color:#536b85}
+body.light-theme nav button.active{background:#d8eaff;color:#064e98}
+body.light-theme input,body.light-theme select{background:#fff;color:#15263b;border-color:#c3d4e7}
+body.light-theme .modal{background:linear-gradient(145deg,#fff,#f1f6fc);border-color:#c6d5e6}
+body.light-theme .pill{background:#e5f0fc;color:#1c568e;border-color:#c5d9ee}
+body.light-theme .advice-item,body.light-theme .tutorial-step,body.light-theme .class-options label{background:#f2f7fc;color:#233c58;border-color:#c6d5e6}
+body.light-theme .livery-preview{background:linear-gradient(180deg,#eaf1f9,#dbe7f4)}
+body.light-theme .leaflet-popup-content-wrapper,body.light-theme .leaflet-popup-tip{background:#fff;color:#15263b;border-color:#c6d5e6}
