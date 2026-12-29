@@ -1,8 +1,8 @@
-# Airline Company — implementation roadmap
+# Airline Company — developer implementation roadmap
 
-This roadmap implements the confirmed first-release scope. Long-term features remain planned but are not part of the first release.
+**Audience:** developers and contributors. This document tracks implementation scope, technical work, verification and release readiness.
 
-For the post-launch update plan, see the [Future Features Roadmap](FUTURE-ROADMAP.md), which outlines planned update themes, priorities and longer-term ideas.
+This is the engineering checklist for the first playable release. Player-facing progress is summarised in [Player Roadmap](PLAYER-ROADMAP.md). Post-launch engineering work is tracked in [Developer Future Features Roadmap](FUTURE-ROADMAP.md), with a player-friendly summary in [Player Future Updates](PLAYER-FUTURE-ROADMAP.md).
 
 ## Phase 1 — Project foundations
 - [x] Inspect the existing browser prototype and repository.
@@ -58,5 +58,5 @@ For the post-launch update plan, see the [Future Features Roadmap](FUTURE-ROADMA
 - [ ] Economy balancing and regression testing.
 - [~] GitHub Pages deployment workflow configured; first successful publication still needs verification.
 
-## Explicitly deferred
+## Explicitly deferred from first release
 Cargo, charter/private aviation, player-owned airports, aviation subsidiaries, manufacturing, advanced research, multiplayer, player accounts, cloud saves and social systems are later-update features.
