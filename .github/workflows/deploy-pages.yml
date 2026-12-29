@@ -24,7 +24,7 @@ jobs:
       - name: Validate browser scripts
         run: node --check app.js && node --check core/save.js && node --check data/regions.js && node --check data/aircraft.js && node --check data/airports.js && node --check data/competitors.js
       - name: Run save and migration tests
-        run: node --test tests/save.test.js
+        run: node --test tests/save.test.js tests/catalog.test.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload browser game
