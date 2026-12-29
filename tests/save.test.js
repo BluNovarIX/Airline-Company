@@ -101,3 +101,12 @@ test("round-trips brand identity, aircraft livery and route assignment", () => {
   assert.equal(result.routes[0].aircraftId,7);
   assert.equal(result.routes[0].distance,350);
 });
+
+
+test("preserves route pricing strategy and onboard service level", () => {
+  const restored = save.decode(save.encode({
+    routes:[{from:"A",to:"B",fromCode:"AAA",toCode:"BBB",fare:150,frequency:7,pricingStrategy:"premium",serviceLevel:"basic",classes:{economy:true}}]
+  }));
+  assert.equal(restored.routes[0].pricingStrategy,"premium");
+  assert.equal(restored.routes[0].serviceLevel,"basic");
+});
