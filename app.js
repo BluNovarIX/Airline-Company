@@ -38,7 +38,7 @@ function navigate(view){document.querySelectorAll(".view").forEach(v=>v.classLis
     const a=aircraftTypes[+choice.value],acquisitionType=method.value;
     if(acquisitionType==="owned"&&state.cash<a.cost){toast("Not enough cash to purchase this aircraft");return}
     if(acquisitionType==="owned")state.cash-=a.cost;
-    state.aircraft.push({...a,id:Date.now()+state.aircraft.length,status:"Available",acquisitionType,leaseMonthly:acquisitionType==="leased"?a.leaseMonthly:0,cabin:{economy:a.seats,premiumEconomy:0,business:0,first:0}});
+    state.aircraft.push({...a,id:Date.now()+state.aircraft.length,status:"Available",acquisitionType,leaseMonthly:acquisitionType==="leased"?a.leaseMonthly:0,cabin:{economy:a.seats,premiumEconomy:0,business:0,first:0},livery:{primary:state.brand.primary,secondary:state.brand.secondary,accent:state.brand.accent,pattern:"stripe",registration:""}});
     closeModal();render();toast(a.name+(acquisitionType==="leased"?" lease started":" purchased")+" for your fleet");
   };
 }
@@ -71,12 +71,14 @@ function routeModal(preselectFrom){const airports=window.AirportCatalog.filter(a
     if(!name||!Number.isFinite(cash)||cash<100000||cash>1000000000||!Number.isInteger(aircraft)||aircraft<0||aircraft>10||!Number.isInteger(routes)||routes<0||routes>20||!Number.isInteger(reputation)||reputation<0||reputation>100||!Number.isInteger(facilities)||facilities<0||facilities>10){toast("Check the company name and starting resource values");return}
     const starter=aircraftTypes[Number(value("newStarterAircraft"))];
     const starterFleet=Array.from({length:aircraft},(_,i)=>({...starter,id:Date.now()+i,status:"Available",acquisitionType:"owned",leaseMonthly:0,cabin:{economy:starter.seats,premiumEconomy:0,business:0,first:0},livery:{primary:state.brand.primary,secondary:state.brand.secondary,accent:state.brand.accent,pattern:"stripe",registration:""}}));
-    Object.assign(state,{company:name,day:1,cash,revenue:0,expenses:0,lifetimeRevenue:0,lifetimeExpenses:0,reputation,passengers:0,aircraft:starterFleet,routes:[],region:value("newRegion"),gameSettings:{difficulty:value("newDifficulty"),startingYear:numeric("newYear"),economy:value("newEconomy"),competitors:value("newCompetitors"),progression:value("newProgression"),simulationSpeed:value("newSpeed"),randomEvents:document.getElementById("newEvents").checked},startingResources:{aircraft,routes,facilities},brand:{...state.brand,name,tagline:"",primary:state.brand.primary||"#2468b2",secondary:state.brand.secondary||"#ffffff",accent:state.brand.accent||"#e4a63a"}});
+    Object.assign(state,{company:name,day:1,cash,revenue:0,expenses:0,lifetimeRevenue:0,lifetimeExpenses:0,reputation,passengers:0,aircraft:starterFleet,routes:makeStartingRoutes(value("newRegion"),routes,starterFleet),region:value("newRegion"),gameSettings:{difficulty:value("newDifficulty"),startingYear:numeric("newYear"),economy:value("newEconomy"),competitors:value("newCompetitors"),progression:value("newProgression"),simulationSpeed:value("newSpeed"),randomEvents:document.getElementById("newEvents").checked},startingResources:{aircraft,routes,facilities},brand:{...state.brand,name,tagline:"",primary:state.brand.primary||"#2468b2",secondary:state.brand.secondary||"#ffffff",accent:state.brand.accent||"#e4a63a"}});
     closeModal();render();toast("Your airline has been created");navigate("dashboard");
   };
 }
 
 
+function routeDistance(a,b){const rad=x=>x*Math.PI/180,R=6371,dLat=rad(b.lat-a.lat),dLon=rad(b.lng-a.lng),v=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(v))}
+function makeStartingRoutes(region,count,fleet){const airports=window.AirportCatalog.filter(a=>a.region===region),routes=[];for(let i=0;i<count&&i<airports.length-1;i++){const from=airports[0],to=airports[i+1],distance=routeDistance(from,to),plane=fleet.find(a=>a.range>=distance);routes.push({from:from.name,to:to.name,fromCode:from.id,toCode:to.id,fare:Math.round(Math.max(55,distance*.12)),frequency:7,status:plane?"Scheduled":"Planning",aircraftId:plane?plane.id:null,distance,demand:Math.round((from.demand+to.demand)/2),classes:{economy:true,premiumEconomy:false,business:false,first:false}})}return routes}
 function renderBrand(){
  const b=state.brand||{name:state.company,tagline:"",primary:"#2468b2",secondary:"#ffffff",accent:"#e4a63a",logo:"monogram"};
  const emblem={monogram:"AC",wing:"翼",globe:"◎",star:"✦"}[b.logo]||"AC";
@@ -107,7 +109,7 @@ function initRouteMap(){
  const el=document.getElementById("routeMap");if(!el||routeMap||!window.L)return;if(!el.offsetWidth)return;routeMap=L.map(el,{scrollWheelZoom:false}).setView(airportCentre(),3);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(routeMap);drawRouteMap();
 }
 function drawRouteMap(){
- if(!routeMap)return;routeMap.eachLayer(layer=>{if(layer instanceof L.Marker||layer instanceof L.Polyline||layer instanceof L.CircleMarker)routeMap.removeLayer(layer)});state.routes.forEach(r=>{const a=window.AirportCatalog.find(x=>x.id===r.fromCode),b=window.AirportCatalog.find(x=>x.id===r.toCode);if(!a||!b)return;L.circleMarker([a.lat,a.lng],{radius:6,color:"#9bd3ff",fillColor:"#2468b2",fillOpacity:1}).addTo(routeMap).bindPopup(a.name+" ("+a.id+")");L.circleMarker([b.lat,b.lng],{radius:6,color:"#9bd3ff",fillColor:"#2468b2",fillOpacity:1}).addTo(routeMap).bindPopup(b.name+" ("+b.id+")");L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:"#55a7ff",weight:2,opacity:.85}).addTo(routeMap)});if(!state.routes.length)drawAirportMapFallback();
+ if(!routeMap)return;routeMap.eachLayer(layer=>{if(layer instanceof L.Marker||layer instanceof L.Polyline||layer instanceof L.CircleMarker)routeMap.removeLayer(layer)});if(!state.routes.length){window.AirportCatalog.filter(x=>x.region===state.region).forEach(a=>L.circleMarker([a.lat,a.lng],{radius:6,color:"#9bd3ff",fillColor:"#2468b2",fillOpacity:1}).addTo(routeMap).bindPopup(a.name+" ("+a.id+")"));return}state.routes.forEach(r=>{const a=window.AirportCatalog.find(x=>x.id===r.fromCode),b=window.AirportCatalog.find(x=>x.id===r.toCode);if(!a||!b)return;L.circleMarker([a.lat,a.lng],{radius:6,color:"#9bd3ff",fillColor:"#2468b2",fillOpacity:1}).addTo(routeMap).bindPopup(a.name+" ("+a.id+")");L.circleMarker([b.lat,b.lng],{radius:6,color:"#9bd3ff",fillColor:"#2468b2",fillOpacity:1}).addTo(routeMap).bindPopup(b.name+" ("+b.id+")");L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:"#55a7ff",weight:2,opacity:.85}).addTo(routeMap)});
 }
 function drawAirportMapFallback(){}
 function renderAirportDirectory(){
