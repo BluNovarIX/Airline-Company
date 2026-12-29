@@ -24,3 +24,22 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;justify-conten
 button.small-action{font-size:11px;padding:7px 9px;border-radius:8px}
 input[type="color"]{height:42px;padding:4px}
 @media(max-width:430px){.fleet-actions{align-items:flex-end;flex-direction:column;gap:5px}.fleet-row{align-items:flex-start}}
+
+.map{width:100%;height:330px;border-radius:12px;overflow:hidden;background:#0d1b2b}
+.map-large{height:420px}
+.leaflet-container{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#17283c}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#172941;color:#edf4fc;border:1px solid #36506b}
+.leaflet-popup-content{margin:10px 12px}
+.airport-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.airport-row:first-child{border-top:0}
+.route-actions{display:flex;align-items:center;gap:8px}
+.brand-preview{display:flex;align-items:center;gap:16px;padding:12px 0 20px}
+.airline-mark{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 8px 24px #0005}
+.brand-name{font-size:23px;font-weight:800;letter-spacing:.2px}
+.brand-tagline{font-size:13px;color:var(--muted);margin-top:3px}
+.livery-swatch{width:48px;height:38px;border-radius:10px;border:1px solid #ffffff33;flex-shrink:0}
+.livery-preview{height:110px;border-radius:14px;background:linear-gradient(180deg,#0e1b2b,#1b2d42);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:12px 0 18px}
+.livery-body{height:18px;width:68%;border-radius:50% 45% 45% 50%;background:linear-gradient(90deg,var(--plane-primary) 0 65%,var(--plane-secondary) 65%);color:var(--plane-accent);display:grid;place-items:center;font-size:14px;position:relative;z-index:2}
+.livery-wing{position:absolute;width:32%;height:48px;background:var(--plane-secondary);clip-path:polygon(0 40%,100% 0,75% 100%);transform:rotate(-8deg);z-index:1}
+.livery-tail{position:absolute;width:28px;height:48px;background:var(--plane-accent);right:16%;top:30px;clip-path:polygon(100% 100%,0 0,0 100%)}
+@media(max-width:520px){.map{height:280px}.map-large{height:340px}.airport-row{align-items:flex-start}.route-actions{flex-direction:column;align-items:flex-end}.brand-name{font-size:19px}}
