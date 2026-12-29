@@ -30,15 +30,15 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [x] Weekly frequency, aircraft assignment and route removal.
 
 ## Phase 5 — Flight and passenger simulation
-- [ ] Daily flight operation and aircraft tracking.
+- [~] Daily route operations and financial simulation are implemented; live aircraft movement/tracking remains to be added.
 - [x] Initial route-based passenger demand model using airport demand and competition settings.
 - [x] Economy, Premium Economy, Business and First Class seat configuration and route selection.
-- [ ] Ticket pricing and onboard service configuration.
+- [~] Route fares and ticket classes are implemented; detailed onboard service configuration remains.
 
 ## Phase 6 — Finances and competition
 - [x] Daily income, operating expenses, cash flow and basic financial summaries.
 - [x] Distance-based fuel costs, airport fees, handling and lease expenses.
-- [ ] Basic AI airlines and route competition.
+- [x] Regional AI airlines with hub-based competition pressure.
 - [~] Reputation responds to operating results; milestone progression remains to be added.
 
 ## Phase 7 — Tutorials and interface
@@ -52,7 +52,7 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [ ] Desktop browser testing (requires hands-on browser testing).
 - [ ] Save/reload, backup and recovery tests.
 - [ ] Economy balancing and regression testing.
-- [~] GitHub Pages deployment workflow configured; first successful publication still needs verification.
+- [x] GitHub Pages deployment workflow configured and first deployment completed successfully.
 
 ## Explicitly deferred
 Cargo, charter/private aviation, player-owned airports, aviation subsidiaries, manufacturing, advanced research, multiplayer, player accounts, cloud saves and social systems are later-update features.
