@@ -1,115 +1,95 @@
-# Airline Company — future features roadmap
+# Airline Company — developer future features roadmap
 
-This document describes the planned direction for updates after the first playable release. It is a living roadmap, not a promise of release dates. Features may be reordered as the game is tested, balanced and improved.
+**Audience:** developers and contributors. This is the post-first-release engineering backlog, including system scope, implementation priorities and technical dependencies.
 
-The first priority is to finish and stabilise the core passenger-airline management game. Future updates should build on that foundation rather than delay the first playable version.
+The first priority remains finishing, testing and stabilising the core passenger-airline game. Player-facing summaries are in [Player Future Updates](PLAYER-FUTURE-ROADMAP.md). First-release implementation status is tracked in [Developer Implementation Roadmap](ROADMAP.md).
 
 ## Update 1 — Core operations expansion
 **Priority: High · Post-launch foundation**
 
-Make day-to-day airline operations deeper and easier to manage.
-
-- [ ] Flight timetable and departure scheduling, including clear weekly operating patterns.
-- [ ] Aircraft movement and availability between airports, so an aircraft cannot operate overlapping flights or teleport between destinations.
-- [ ] Turnaround time, daily utilisation and schedule-conflict warnings.
-- [ ] More detailed flight results, including delays, cancellations, completion and passenger outcomes.
-- [ ] Improved aircraft condition, maintenance planning and service interruptions.
-- [ ] Operational overview showing upcoming flights, aircraft status and problems needing attention.
+- [ ] Implement flight timetable and departure scheduling, including weekly operating patterns.
+- [ ] Track aircraft location and availability between airports; prevent overlapping flights and impossible repositioning.
+- [ ] Add turnaround time, daily utilisation and schedule-conflict validation.
+- [ ] Expand flight outcomes: delays, cancellations, completion and passenger results.
+- [ ] Add aircraft condition, maintenance planning and service interruptions.
+- [ ] Build an operational overview for upcoming flights, aircraft status and actionable exceptions.
 
 ## Update 2 — A living airline market
 **Priority: High**
 
-Make the world feel competitive and responsive.
-
-- [ ] Introduce AI competitor airlines with their own fleets, routes, brands and financial performance.
-- [ ] Competitor route launches and withdrawals that change the level of competition.
-- [ ] Passenger demand changes in response to fares, frequency, service, reputation, seasonality and available capacity.
-- [ ] More meaningful airport market profiles and route opportunity information.
-- [ ] Clear market-share and competitor-performance reports.
+- [ ] Implement AI competitor state, fleets, routes, branding and financial performance.
+- [ ] Simulate competitor route launches and withdrawals.
+- [ ] Expand passenger demand response to fares, frequency, service, reputation, seasonality and capacity.
+- [ ] Add airport market profiles and route opportunity calculations.
+- [ ] Add market-share and competitor-performance reporting.
 
 ## Update 3 — Deeper finance and business management
 **Priority: High**
 
-Expand the financial model while keeping reports readable on mobile and desktop.
-
-- [ ] More detailed profit-and-loss, cash-flow and balance-sheet views.
-- [ ] Route, aircraft and fleet profitability reports.
-- [ ] More complete costs, including maintenance events, airport charges, staff overheads and financing.
-- [ ] Loans and financing options, with repayment schedules and affordability information.
-- [ ] Financial forecasts, budgets and warnings for cash-flow problems.
-- [ ] More nuanced reputation, service quality and business-performance milestones.
+- [ ] Add detailed profit-and-loss, cash-flow and balance-sheet models/views.
+- [ ] Add route-, aircraft- and fleet-level profitability.
+- [ ] Expand cost model for maintenance events, airport charges, staff overheads and financing.
+- [ ] Implement loans and financing with repayment schedules and affordability checks.
+- [ ] Add forecasts, budgets and cash-flow warnings.
+- [ ] Expand reputation and milestone progression.
 
 ## Update 4 — Events, disruption and recovery
 **Priority: Medium**
 
-Add variety and management decisions without making random events feel unfair.
-
-- [ ] Expanded event library covering weather, technical issues, airport disruption, fuel-price changes and wider economic conditions.
-- [ ] Disruption effects on schedules, aircraft availability, costs and passenger satisfaction.
-- [ ] Player choices for responding to significant events, with visible costs and consequences.
-- [ ] Recovery tools such as rescheduling, aircraft reassignment and service restoration.
-- [ ] Difficulty settings that control event frequency and financial impact.
+- [ ] Expand event data for weather, technical issues, airport disruption, fuel prices and economic conditions.
+- [ ] Model disruption effects on schedules, aircraft availability, costs and satisfaction.
+- [ ] Add player response decisions with transparent costs and outcomes.
+- [ ] Implement recovery tools: rescheduling, aircraft reassignment and service restoration.
+- [ ] Expose difficulty controls for event frequency and financial impact.
 
 ## Update 5 — Airline identity and passenger experience
 **Priority: Medium**
 
-Give players more ways to shape how their airline is perceived.
-
-- [ ] Expanded branding tools, logo options and livery patterns.
-- [ ] More detailed cabin configuration and presentation options.
-- [ ] Route-specific service choices and clearer passenger satisfaction reporting.
-- [ ] Airline reputation by region or market, if testing shows this adds useful decisions.
-- [ ] More progression goals and awards for business achievements.
+- [ ] Expand brand, logo and livery customisation.
+- [ ] Add cabin configuration and presentation options.
+- [ ] Add route-specific service decisions and passenger satisfaction reporting.
+- [ ] Evaluate regional/market reputation through playtesting before committing to complexity.
+- [ ] Add progression goals and achievement awards.
 
 ## Update 6 — New ways to grow the airline
 **Priority: Medium · Larger expansion**
 
-Introduce additional business models after the passenger airline systems are stable.
-
-- [ ] Cargo operations as a separate business area, with freight demand, capacity and pricing.
-- [ ] Charter and seasonal services.
-- [ ] Premium or specialist passenger services where they add distinct gameplay.
-- [ ] More airport facilities and airline support infrastructure.
-- [ ] Additional regions, airports and market scenarios.
-
-These are expansion candidates; they are not part of the initial passenger-airline release.
+- [ ] Design and implement cargo demand, capacity, pricing and operations as a separate business area.
+- [ ] Add charter and seasonal services.
+- [ ] Evaluate premium/specialist passenger services for distinct gameplay value.
+- [ ] Add airport facilities and airline support infrastructure.
+- [ ] Expand regions, airport datasets and market scenarios.
 
 ## Update 7 — Advanced company development
 **Priority: Long-term**
 
-Longer-term systems for players who want a larger management challenge.
-
-- [ ] Subsidiaries and multiple operating brands.
-- [ ] Deeper aircraft acquisition and fleet strategy.
-- [ ] More advanced network planning and connecting passenger journeys.
-- [ ] Research, technology and operational improvement systems.
-- [ ] Larger economic cycles and changing global market conditions.
-- [ ] Optional advanced management settings for players who want greater complexity.
+- [ ] Design subsidiaries and multiple operating brands.
+- [ ] Expand aircraft acquisition and fleet strategy.
+- [ ] Design network planning and connecting passenger journeys.
+- [ ] Evaluate research, technology and operational improvement systems.
+- [ ] Model longer economic cycles and global market conditions.
+- [ ] Add optional advanced management controls.
 
 ## Update 8 — Optional community and platform features
 **Priority: Long-term · Subject to technical feasibility**
 
-These ideas would require additional infrastructure and are not prerequisites for the core game.
+- [ ] Assess account and cloud-save architecture, privacy and security requirements.
+- [ ] Add multiple save slots and save backup/export tools.
+- [ ] Design scenario sharing and community challenges.
+- [ ] Evaluate fair leaderboard/asynchronous competition models.
+- [ ] Consider multiplayer only after a separate product and technical review.
 
-- [ ] Optional accounts and cloud save synchronisation.
-- [ ] Multiple save slots and easier save backup/export tools.
-- [ ] Scenario sharing and community-created challenges.
-- [ ] Leaderboards or asynchronous competitions, if they can be implemented fairly.
-- [ ] Multiplayer only if a later design and technical review supports it.
-
-## Not planned for the current direction
-
+## Product constraints and non-goals
 - No advertisements or in-game purchases.
-- No requirement to create an account to play the initial release.
-- No native mobile app requirement: the game remains a browser game designed for mobile and desktop browsers.
-- No real-world aircraft manufacturers or aircraft model catalogue; aircraft and manufacturers remain fictional.
+- No account requirement for the initial release.
+- Keep the product a responsive browser game; a native mobile app is not required.
+- Keep aircraft and manufacturers fictional rather than using real-world aircraft model catalogues.
 
-## How priorities are decided
+## Prioritisation and status
+1. Fix bugs, protect saves and improve performance before major feature work.
+2. Use player testing to identify where management decisions need more depth.
+3. Prioritise meaningful choices without overwhelming the mobile interface.
+4. Keep major systems modular and regression-tested.
+5. Update status as work moves from proposed, to in development, to implemented and released.
 
-1. Fix bugs, protect saves and improve performance before adding major systems.
-2. Use player testing to identify which management decisions need more depth.
-3. Prioritise features that create meaningful choices without overwhelming the mobile interface.
-4. Keep larger expansions modular so they do not destabilise the core game.
-5. Update this document as features move from proposed, to in development, to released.
-
-**Status key:** unchecked items are planned or proposed; they are not implemented in the current build. No release dates are committed in this roadmap.
+**Status key:** unchecked items are proposals/backlog items, not implemented features. Priorities are relative, and no delivery dates are committed.
