@@ -120,11 +120,13 @@ function renderAirportDirectory(){
 }
 
 
-let autoTimer=null;function toggleAutoRun(){const button=document.getElementById("autoRunBtn");if(autoTimer){clearInterval(autoTimer);autoTimer=null;button.textContent="Auto-run";button.classList.remove("running");return}const speed={slow:4000,normal:2000,fast:750}[state.gameSettings.simulationSpeed]||2000;autoTimer=setInterval(advanceDay,speed);button.textContent="Pause";button.classList.add("running")}\nfunction formatGameDate(){const date=new Date(Date.UTC(state.gameSettings.startingYear,0,state.day));return date.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
+let autoTimer=null;function toggleAutoRun(){const button=document.getElementById("autoRunBtn");if(autoTimer){clearInterval(autoTimer);autoTimer=null;button.textContent="Auto-run";button.classList.remove("running");return}const speed={slow:4000,normal:2000,fast:750}[state.gameSettings.simulationSpeed]||2000;autoTimer=setInterval(advanceDay,speed);button.textContent="Pause";button.classList.add("running")}
+function formatGameDate(){const date=new Date(Date.UTC(state.gameSettings.startingYear,0,state.day));return date.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.view)));
 document.getElementById("setupBtn").onclick=companyModal;
 document.getElementById("editBrandBtn").onclick=companyModal;
-document.getElementById("helpBtn").onclick=helpModal;\ndocument.getElementById("autoRunBtn").onclick=toggleAutoRun;
+document.getElementById("helpBtn").onclick=helpModal;
+document.getElementById("autoRunBtn").onclick=toggleAutoRun;
 document.getElementById("buyAircraftBtn").onclick=buyModal;
 document.getElementById("fleetBuyBtn").onclick=buyModal;
 document.getElementById("newRouteBtn").onclick=routeModal;
