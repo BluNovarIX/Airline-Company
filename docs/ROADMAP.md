@@ -12,9 +12,9 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 
 ## Phase 2 — New game and airline creation
 - [x] New-game flow with region selection and browser-based first launch.
-- [x] Initial settings controls: difficulty, starting year, economy, competitors, progression, speed and optional random events.
+- [~] Initial settings controls cover difficulty, starting year, economy, competitors, progression, speed and optional random events; further gameplay-rule controls remain.
 - [x] Custom starting money, aircraft, routes, reputation and facilities (resource provisioning is staged with later gameplay systems).
-- [ ] Airline name, logo/brand colours and company profile.
+- [~] Airline name and company profile are available; logo and brand-colour editing remains to be built.
 
 ## Phase 3 — Aircraft and fleet
 - [x] Fictional manufacturers and aircraft catalogue.
