@@ -46,7 +46,8 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [x] Interactive first-game checklist and getting-started guide.
 - [x] Initial in-game handbook and simulation guidance.
 - [x] Contextual management guidance for fleet, routes and cash reserves.
-- [~] Responsive navy-and-blue command-centre layout; customisable dashboards, notifications and light/dark themes remain.
+- [x] Responsive navy-and-blue command-centre layout with selectable dark and light appearances.
+- [~] Customisable dashboards and a full notification centre remain.
 
 ## Phase 8 — Testing and first release
 - [ ] Mobile Safari and Chrome testing (requires hands-on device testing).
