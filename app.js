@@ -130,4 +130,5 @@ document.getElementById("newRouteBtn").onclick=routeModal;
 document.getElementById("routesNewBtn").onclick=routeModal;
 document.getElementById("advanceBtn").onclick=advanceDay;
 document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});
-\nload();render();if(!state.gameStarted)newGameModal();
+
+load();render();if(!state.gameStarted)newGameModal();
