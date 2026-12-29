@@ -62,3 +62,53 @@ input[type="color"]{height:42px;padding:4px}
 .competitor-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
 
 .header-actions button.running{background:#7d3943;border-color:#a34b58;color:#fff}
+
+
+/* Airline Company visual refresh — desktop command centre and mobile-first panels. */
+:root{--bg:#07152b;--panel:#0d2344;--panel2:#12315a;--line:#244b7b;--text:#f3f8ff;--muted:#a9bfd9;--blue:#087cf0;--green:#52e27d;--red:#ff6868;--gold:#f6c85f}
+body{background:radial-gradient(ellipse at 72% 0%,#173e70 0%,transparent 36%),linear-gradient(145deg,#061329,#0a1d39 58%,#0b2850);background-attachment:fixed}
+header{background:linear-gradient(90deg,#06152df5,#0b2444f2);border-bottom:1px solid #2b5686;box-shadow:0 8px 26px #020a18aa}
+.logo{border-radius:50%;background:linear-gradient(145deg,#78d4ff,#0874df)!important;color:#05234b!important;box-shadow:0 0 20px #168cff55}
+main{max-width:1500px;padding-top:24px}
+.stat,.panel{background:linear-gradient(145deg,#102b50f5,#0b1d38f7);border:1px solid #244b7b;border-radius:13px;box-shadow:0 8px 24px #020b1b55}
+.stat{position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#4cc5ff,#087cf0)}
+.stat strong{letter-spacing:-.5px}
+.welcome{padding:24px;border:1px solid #2a5a91;border-radius:16px;background:linear-gradient(105deg,#0d2b55f2 0%,#123c70d9 54%,#0a1b35e8 100%);box-shadow:inset 0 1px #ffffff18,0 12px 28px #020a1b66;min-height:145px;align-items:center}
+.welcome h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.8px}
+.eyebrow{color:#63c5ff}
+.panel h2{font-size:18px;letter-spacing:-.2px}
+button{background:linear-gradient(180deg,#1c4676,#12335d);border-color:#2c5d91;border-radius:8px}
+button.primary{background:linear-gradient(180deg,#1594ff,#0565d7);border-color:#39a7ff;color:#fff;box-shadow:0 4px 14px #007bff35}
+button:hover{filter:brightness(1.12)}
+.pill{background:#173e68;color:#c7e6ff;border:1px solid #28598b}
+input,select{background:#081a32;border-color:#2b527e}
+.route-row,.fleet-row,.activity-row,.airport-row,.competitor-row{border-color:#24466f}
+.plane{background:#164477}
+nav{background:linear-gradient(180deg,#091d38f5,#06152cfb);border-color:#244b7b}
+nav button{border-radius:9px}
+nav button.active{background:linear-gradient(100deg,#075fc4,#087ff0);color:white;box-shadow:0 3px 14px #007bff35}
+.modal{background:linear-gradient(145deg,#102b50,#091a33);border-color:#2a5686;box-shadow:0 24px 70px #0009}
+.toast{background:#123d69;border-color:#348bd4}
+.map{border:1px solid #244b7b}
+@media(min-width:900px){
+  header{padding-left:28px;padding-right:28px}
+  main{margin-left:190px;padding:26px 28px 36px;max-width:calc(1500px + 190px)}
+  nav{top:76px;bottom:0;left:0;right:auto;width:174px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:7px;padding:18px 10px;background:linear-gradient(180deg,#081a34f8,#06152cf8);border-top:0;border-right:1px solid #244b7b}
+  nav button{max-width:none;flex:none;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;font-size:13px}
+  nav .nav-icon{display:inline-block;width:22px;margin:0;font-size:19px;text-align:center}
+  .stats{gap:14px}
+  .stat,.panel{padding:18px}
+  .layout{gap:16px}
+}
+@media(max-width:899px){
+  main{padding-top:16px}
+  .welcome{padding:18px;min-height:unset}
+}
+@media(max-width:520px){
+  .welcome{border-radius:13px}
+  .stat,.panel{border-radius:12px}
+  .stat strong{font-size:20px}
+  nav{gap:2px}
+  nav button{font-size:10px}
+}
