@@ -79,3 +79,25 @@ test("preserves cabin layout and validates interior colours", () => {
   assert.equal(restored.aircraft[0].cabin.cabinColour,"#ddeeff");
   assert.equal(restored.aircraft[0].cabin.seatColour,"#123456");
 });
+
+test("migrates version 1 saves into the current schema", () => {
+  const old = {version:1,state:{company:"Version One",day:9,cash:750000,aircraft:[{name:"AV-70",seats:70}],routes:[]}};
+  const result = save.decode(JSON.stringify(old));
+  assert.equal(result.company,"Version One");
+  assert.equal(result.aircraft[0].livery.primary,"#1f5fae");
+  assert.equal(result.brand.primary,"#2468b2");
+});
+
+test("round-trips brand identity, aircraft livery and route assignment", () => {
+  const result = save.decode(save.encode({
+    company:"Blue Skies",brand:{name:"Blue Skies",tagline:"Fly further",primary:"#123456",secondary:"#abcdef",accent:"#fedcba",logo:"wing"},
+    aircraft:[{id:7,name:"MA-100",seats:100,range:2700,livery:{primary:"#123456",secondary:"#abcdef",accent:"#fedcba",pattern:"wave",registration:"G-BLUE"}}],
+    routes:[{from:"London Heathrow",to:"Paris Charles de Gaulle",fromCode:"LHR",toCode:"CDG",fare:125,frequency:7,aircraftId:7,distance:350,demand:90}]
+  }));
+  assert.equal(result.brand.tagline,"Fly further");
+  assert.equal(result.brand.logo,"wing");
+  assert.equal(result.aircraft[0].livery.pattern,"wave");
+  assert.equal(result.aircraft[0].livery.registration,"G-BLUE");
+  assert.equal(result.routes[0].aircraftId,7);
+  assert.equal(result.routes[0].distance,350);
+});
