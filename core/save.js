@@ -1,8 +1,9 @@
 (function(global){
   "use strict";
   const KEY_VERSION=1;
-  const defaults={company:"Airline Company",day:1,cash:5000000,revenue:0,expenses:0,lifetimeRevenue:0,lifetimeExpenses:0,reputation:50,passengers:0,aircraft:[],routes:[]};
+  const defaults={company:"Airline Company",day:1,cash:5000000,revenue:0,expenses:0,lifetimeRevenue:0,lifetimeExpenses:0,reputation:50,passengers:0,aircraft:[],routes:[],region:"europe",gameSettings:{difficulty:"normal",startingYear:2026,economy:"standard",competitors:"normal",progression:"standard",simulationSpeed:"normal",randomEvents:false},startingResources:{aircraft:0,routes:0,facilities:0}};
   const finite=(value,fallback,min=0)=>Number.isFinite(Number(value))?Math.max(min,Number(value)):fallback;
+  const choice=(value,allowed,fallback)=>allowed.includes(value)?value:fallback;
   function cleanText(value,fallback,max=80){return typeof value==="string"?value.trim().slice(0,max):fallback}
   function cleanAircraft(list){
     if(!Array.isArray(list))return [];
@@ -23,13 +24,30 @@
   }
   function validate(input){
     if(!input||typeof input!=="object"||Array.isArray(input))return null;
+    const settings=input.gameSettings&&typeof input.gameSettings==="object"?input.gameSettings:{};
+    const resources=input.startingResources&&typeof input.startingResources==="object"?input.startingResources:{};
     return {
       company:cleanText(input.company,defaults.company,32)||defaults.company,
       day:finite(input.day,1,1),cash:Number.isFinite(Number(input.cash))?Number(input.cash):defaults.cash,
       revenue:finite(input.revenue,0),expenses:finite(input.expenses,0),
       lifetimeRevenue:finite(input.lifetimeRevenue,0),lifetimeExpenses:finite(input.lifetimeExpenses,0),
       reputation:Math.min(100,finite(input.reputation,50)),passengers:finite(input.passengers,0),
-      aircraft:cleanAircraft(input.aircraft),routes:cleanRoutes(input.routes)
+      aircraft:cleanAircraft(input.aircraft),routes:cleanRoutes(input.routes),
+      region:choice(input.region,["europe","north-america","south-america","asia-pacific","middle-east-africa"],defaults.region),
+      gameSettings:{
+        difficulty:choice(settings.difficulty,["easy","normal","hard","realistic"],"normal"),
+        startingYear:Math.round(Math.min(2035,Math.max(1950,finite(settings.startingYear,2026,1950)))),
+        economy:choice(settings.economy,["stable","standard","volatile"],"standard"),
+        competitors:choice(settings.competitors,["none","few","normal","many"],"normal"),
+        progression:choice(settings.progression,["relaxed","standard","challenging"],"standard"),
+        simulationSpeed:choice(settings.simulationSpeed,["slow","normal","fast"],"normal"),
+        randomEvents:settings.randomEvents===true
+      },
+      startingResources:{
+        aircraft:Math.round(Math.min(10,finite(resources.aircraft,0))),
+        routes:Math.round(Math.min(20,finite(resources.routes,0))),
+        facilities:Math.round(Math.min(10,finite(resources.facilities,0)))
+      }
     };
   }
   function encode(state){
