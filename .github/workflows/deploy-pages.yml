@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
       - name: Validate browser scripts
-        run: node --check app.js && node --check core/save.js && node --check data/regions.js && node --check data/aircraft.js && node --check data/airports.js
+        run: node --check app.js && node --check core/save.js && node --check data/regions.js && node --check data/aircraft.js && node --check data/airports.js && node --check data/competitors.js
       - name: Run save and migration tests
         run: node --test tests/save.test.js
       - name: Configure Pages
