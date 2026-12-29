@@ -19,7 +19,7 @@ The initial prototype has been preserved on `backup/pre-phase-1-2026-12-29`. Act
 - `styles.css` — responsive design and visual tokens.
 - `app.js` — current application behaviour (first extraction from the prototype).
 - `data/` — airport, aircraft and scenario catalogues as they are introduced.
-- `core/` — save versioning, state validation and simulation rules as they are introduced.
+- `core/` — save versioning, state validation and simulation rules as they are introduced.\n- `data/` — regional world definitions and, later, real-world airport and fictional aircraft catalogues.
 - `docs/` — design decisions, implementation roadmap and testing notes.
 
 ## Engineering rules
