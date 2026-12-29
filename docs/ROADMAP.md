@@ -7,13 +7,13 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [x] Preserve the pre-development version on a dedicated backup branch.
 - [x] Create a development branch so work can be reviewed before release.
 - [x] Separate HTML, CSS and JavaScript into maintainable files.
-- [ ] Add versioned save data, validation and migration tests.
+- [x] Add versioned save data, validation and migration tests.
 - [ ] Add a lightweight test harness and document the deployment workflow.
 
 ## Phase 2 — New game and airline creation
-- [ ] New-game flow with region selection.
-- [ ] Comprehensive game settings: difficulty, starting year, economy, competitors, progression, speed and rules.
-- [ ] Fully customisable starting resources.
+- [x] New-game flow with region selection and browser-based first launch.
+- [x] Initial settings controls: difficulty, starting year, economy, competitors, progression, speed and optional random events.
+- [x] Custom starting money, aircraft, routes, reputation and facilities (resource provisioning is staged with later gameplay systems).
 - [ ] Airline name, logo/brand colours and company profile.
 
 ## Phase 3 — Aircraft and fleet
