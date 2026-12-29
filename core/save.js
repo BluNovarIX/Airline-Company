@@ -11,7 +11,11 @@
       id:finite(a.id,i+1,0),name:cleanText(a.name,"Unknown aircraft",80),
       type:cleanText(a.type,"Aircraft",80),seats:finite(a.seats,0,1),
       range:finite(a.range,0),cost:finite(a.cost,0),run:finite(a.run,0),
-      status:cleanText(a.status,"Available",30)
+      status:cleanText(a.status,"Available",30),
+      manufacturer:cleanText(a.manufacturer,"Independent manufacturer",80),
+      acquisitionType:choice(a.acquisitionType,["owned","leased"],"owned"),
+      leaseMonthly:finite(a.leaseMonthly,0),
+      cabin:(()=>{const c=a.cabin&&typeof a.cabin==="object"?a.cabin:{};return {economy:finite(c.economy,finite(a.seats,1,1),0),premiumEconomy:finite(c.premiumEconomy,0),business:finite(c.business,0),first:finite(c.first,0)}})()
     }));
   }
   function cleanRoutes(list){
