@@ -69,3 +69,13 @@ test("preserves leased aircraft and cabin configuration", () => {
   assert.equal(restored.aircraft[0].leaseMonthly,125000);
   assert.equal(restored.aircraft[0].cabin.premiumEconomy,6);
 });
+
+test("preserves cabin layout and validates interior colours", () => {
+  const restored = save.decode(save.encode({
+    aircraft:[{name:"AV-70",seats:70,cabin:{economy:50,premiumEconomy:10,business:10,first:0,layout:"premium",cabinColour:"#ddeeff",seatColour:"#123456"}}],
+    routes:[]
+  }));
+  assert.equal(restored.aircraft[0].cabin.layout,"premium");
+  assert.equal(restored.aircraft[0].cabin.cabinColour,"#ddeeff");
+  assert.equal(restored.aircraft[0].cabin.seatColour,"#123456");
+});
