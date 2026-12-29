@@ -17,9 +17,9 @@ This roadmap implements the confirmed first-release scope. Long-term features re
 - [ ] Airline name, logo/brand colours and company profile.
 
 ## Phase 3 — Aircraft and fleet
-- [ ] Fictional manufacturers and aircraft catalogue.
-- [ ] Purchase and lease options.
-- [ ] Fleet assignment and status.
+- [x] Fictional manufacturers and aircraft catalogue.
+- [x] Purchase and lease options.
+- [x] Basic fleet availability and route assignment; advanced fleet management remains in progress.
 - [ ] Cabin classes, seat layouts and capacity editor.
 - [ ] Basic livery customisation and 2D aircraft presentation.
 
