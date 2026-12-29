@@ -115,4 +115,5 @@ function drawAirportMapFallback(){}
 function renderAirportDirectory(){
  const list=document.getElementById("airportList");if(!list)return;const airports=window.AirportCatalog.filter(a=>a.region===state.region);const count=document.getElementById("airportCount");if(count)count.textContent=airports.length+" airports";list.innerHTML=airports.map(a=>'<div class="airport-row"><div><strong>'+a.id+' · '+escapeHtml(a.name)+'</strong><div class="sub">'+escapeHtml(a.city)+', '+escapeHtml(a.country)+' · Demand '+a.demand+'</div></div><button class="small-action" data-airport="'+a.id+'">Plan route</button></div>').join("");document.querySelectorAll("[data-airport]").forEach(b=>b.addEventListener("click",()=>{routeModal(b.dataset.airport)}));if(airportMap)drawAirportMap();
 }
-\nconst hasSavedGame=load();render();if(!hasSavedGame)newGameModal();
+
+const hasSavedGame=load();render();if(!hasSavedGame)newGameModal();
